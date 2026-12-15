@@ -81,9 +81,12 @@ function front(role: RoleId, photo: HTMLImageElement | null) {
   ctx.fillStyle = GREEN;
   ctx.fillRect(px, py, pw, ph);
   if (photo) {
-    const s = Math.max(pw / photo.width, ph / photo.height);
+    // the photo is a cut-out, so it stands on the green: full panel height, centred, bottom-aligned
+    ctx.fillStyle = 'rgba(16,35,26,0.10)';
+    for (let x = px + 24; x < px + pw; x += 36) for (let y = py + 24; y < py + ph; y += 36) ctx.fillRect(x, y, 6, 6);
+    const s = (ph * 1.08) / photo.height;
     const iw = photo.width * s, ih = photo.height * s;
-    ctx.drawImage(photo, px + (pw - iw) / 2, py + (ph - ih) / 2, iw, ih);
+    ctx.drawImage(photo, px + (pw - iw) / 2, py + ph - ih + 2, iw, ih);
   } else {
     // pixel grid + monogram while there is no photo
     ctx.fillStyle = 'rgba(16,35,26,0.10)';
