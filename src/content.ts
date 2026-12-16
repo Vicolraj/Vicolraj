@@ -169,7 +169,7 @@ export const ROLES: Record<RoleId, Role> = {
       ['Studying', 'B.Tech Project Management, FUTA'],
       ['Latest role', 'Technical PM intern, X3Lab'],
     ],
-    marquee: ['Scoping', 'User stories', 'Sprint planning', 'Agile and Scrum', 'Risk management', 'Trello', 'Stand-ups', 'QA', 'Release notes', 'Stakeholder updates'],
+    marquee: ['Scoping', 'User stories', 'Sprint planning', 'Agile and Scrum', 'Risk management', 'Jira', 'ClickUp', 'Trello', 'Stand-ups', 'QA', 'Release notes', 'Stakeholder updates'],
     selected: ['x3lab-pm', 'aluta-market', 'arcane', 'student-complaints'],
     services: [
       { title: 'Scoping and specs', body: 'Turning loose ideas into a written scope, user stories and acceptance criteria.' },
@@ -184,12 +184,12 @@ export const ROLES: Record<RoleId, Role> = {
     aboutIntro:
       'I am a developer who also runs projects. I study Project Management Technology at FUTA and recently finished a technical project management internship at X3Lab.',
     stack: [
-      { name: 'Trello', use: 'Boards and sprints', icon: 'trello' },
+      { name: 'Jira', use: 'Sprints and backlogs', icon: 'jira' },
+      { name: 'ClickUp', use: 'Tasks and timelines', icon: 'clickup' },
+      { name: 'Trello', use: 'Simple boards', icon: 'trello' },
       { name: 'GitHub', use: 'Issues and pull requests', icon: 'github' },
       { name: 'Figma', use: 'Design reviews', icon: 'figma' },
       { name: 'Excel', use: 'Trackers and reports' },
-      { name: 'Google Sheets', use: 'Shared trackers', icon: 'googlesheets' },
-      { name: '[TO FILL: tool you used at X3Lab]', use: '[TO FILL: what for]' },
     ],
   },
 };

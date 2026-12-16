@@ -83,7 +83,6 @@ main:focus { outline: none; }
 .nav { position: sticky; top: 0; z-index: 30; background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
 .nav-in { display: flex; align-items: center; gap: 24px; min-height: 70px; }
 .logo { display: inline-flex; align-items: center; gap: 6px; text-decoration: none; font-size: 27px; line-height: 1; }
-.logo i { width: 9px; height: 9px; background: var(--green); border-radius: 2px; }
 .nav nav { display: flex; gap: 4px; margin-left: auto; }
 .nav nav a { text-decoration: none; padding: 10px 14px; font-weight: 600; color: var(--muted); border-radius: 10px; }
 .nav nav a:hover { color: var(--ink); }

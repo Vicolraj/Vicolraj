@@ -90,9 +90,7 @@ function front(role: RoleId, photo: HTMLImageElement | null) {
     const dy = Math.min(0, Math.max(ph - ih, -0.08 * ih));
     ctx.drawImage(photo, px + (pw - iw) / 2, py + dy, iw, ih);
   } else {
-    // pixel grid + monogram while there is no photo
-    ctx.fillStyle = 'rgba(16,35,26,0.10)';
-    for (let x = px + 24; x < px + pw; x += 36) for (let y = py + 24; y < py + ph; y += 36) ctx.fillRect(x, y, 6, 6);
+    // monogram while there is no photo
     ctx.fillStyle = INK;
     ctx.font = `400 300px ${PIXEL}`;
     ctx.textAlign = 'center';
@@ -133,13 +131,9 @@ function front(role: RoleId, photo: HTMLImageElement | null) {
 
   // footer: status + code
   const fy = H - 72;
-  ctx.fillStyle = '#18c46b';
-  ctx.beginPath();
-  ctx.arc(84, fy - 12, 13, 0, Math.PI * 2);
-  ctx.fill();
   ctx.fillStyle = INK;
   ctx.font = `700 34px ${SANS}`;
-  ctx.fillText('Available for work', 112, fy);
+  ctx.fillText('Available for work', 72, fy);
   ctx.font = `400 34px ${PIXEL}`;
   ctx.textAlign = 'right';
   ctx.fillText(r.passCode, W - 72, fy);
@@ -154,8 +148,6 @@ function back() {
   const ctx = c.getContext('2d')!;
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = 'rgba(93,255,160,0.10)';
-  for (let x = 40; x < W; x += 48) for (let y = 220; y < H - 260; y += 48) ctx.fillRect(x, y, 8, 8);
   ctx.fillStyle = GREEN;
   ctx.font = `400 210px ${PIXEL}`;
   ctx.textAlign = 'center';

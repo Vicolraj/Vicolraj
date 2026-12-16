@@ -1,10 +1,10 @@
 import {
-  siDotnet, siExpress, siFigma, siGithub, siGooglesheets, siGsap, siNextdotjs, siNodedotjs,
+  siClickup, siDotnet, siExpress, siJira, siFigma, siGithub, siGooglesheets, siGsap, siNextdotjs, siNodedotjs,
   siReact, siRive, siSupabase, siThreedotjs, siTrello, siTypescript, siVercel,
 } from 'simple-icons';
 
 const ICONS: Record<string, { path: string }> = {
-  dotnet: siDotnet, express: siExpress, figma: siFigma, github: siGithub, googlesheets: siGooglesheets,
+  clickup: siClickup, jira: siJira, dotnet: siDotnet, express: siExpress, figma: siFigma, github: siGithub, googlesheets: siGooglesheets,
   gsap: siGsap, nextdotjs: siNextdotjs, nodedotjs: siNodedotjs, react: siReact, rive: siRive,
   supabase: siSupabase, threedotjs: siThreedotjs, trello: siTrello, typescript: siTypescript, vercel: siVercel,
 };

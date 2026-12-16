@@ -31,7 +31,6 @@ export function Nav({ route }: { route: Route }) {
       <div className="wrap nav-in">
         <a className="logo" {...linkProps({ ...route, page: 'home' })} aria-label="Vicolraj, home">
           <Pixel>vicolraj</Pixel>
-          <i aria-hidden="true" />
         </a>
         <nav aria-label="Main">
           {pages.map(([p, label]) => (
