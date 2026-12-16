@@ -10,6 +10,7 @@ const H = 1440; // same 1.6 : 2.25 ratio as the card
 const INK = '#10231a';
 const GREEN = '#5dffa0';
 const MUTED = '#5f6b64';
+const PHOTO_RED = '#fc443a'; // sampled from the photo's backdrop
 const SANS = '"Quicksand Variable", Quicksand, sans-serif';
 const PIXEL = '"Bitcount Grid Double Variable", monospace';
 
@@ -81,12 +82,13 @@ function front(role: RoleId, photo: HTMLImageElement | null) {
   ctx.fillStyle = GREEN;
   ctx.fillRect(px, py, pw, ph);
   if (photo) {
-    // the photo is a cut-out, so it stands on the green: full panel height, centred, bottom-aligned
-    ctx.fillStyle = 'rgba(16,35,26,0.10)';
-    for (let x = px + 24; x < px + pw; x += 36) for (let y = py + 24; y < py + ph; y += 36) ctx.fillRect(x, y, 6, 6);
-    const s = (ph * 1.08) / photo.height;
-    const iw = photo.width * s, ih = photo.height * s;
-    ctx.drawImage(photo, px + (pw - iw) / 2, py + ph - ih + 2, iw, ih);
+    // the photo keeps its own red backdrop; it fills the panel, framed from just above the head
+    ctx.fillStyle = PHOTO_RED;
+    ctx.fillRect(px, py, pw, ph);
+    const sc = Math.max(pw / photo.width, ph / photo.height);
+    const iw = photo.width * sc, ih = photo.height * sc;
+    const dy = Math.min(0, Math.max(ph - ih, -0.08 * ih));
+    ctx.drawImage(photo, px + (pw - iw) / 2, py + dy, iw, ih);
   } else {
     // pixel grid + monogram while there is no photo
     ctx.fillStyle = 'rgba(16,35,26,0.10)';

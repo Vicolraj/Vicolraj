@@ -6,6 +6,14 @@ export type RoleId = 'frontend' | 'fullstack' | 'backend' | 'pm';
 export const ROLE_IDS: RoleId[] = ['frontend', 'fullstack', 'backend', 'pm'];
 export const DEFAULT_ROLE: RoleId = 'fullstack';
 
+// Started building for the web on 10 June 2022. Years are counted from that date, so they update every June.
+export const STARTED = new Date(2022, 5, 10);
+export const YEARS = (() => {
+  const now = new Date();
+  const passed = now.getMonth() > 5 || (now.getMonth() === 5 && now.getDate() >= 10);
+  return now.getFullYear() - STARTED.getFullYear() - (passed ? 0 : 1);
+})();
+
 export const PERSON = {
   name: 'Victor Raji',
   fullName: 'Victor Oluwapelumi Raji',
@@ -53,7 +61,7 @@ export const ROLES: Record<RoleId, Role> = {
     pitch:
       'I turn designs into React and Blazor interfaces, with motion where it actually helps. A lot of my work starts as a static concept, an Instagram post or a Figma file, and ends as a live site you can scroll through.',
     pass: [
-      ['Building for the web', '3+ years'],
+      ['Building for the web', `${YEARS}+ years`],
       ['Main tools', 'React, TypeScript, GSAP'],
     ],
     marquee: ['React', 'TypeScript', 'Next.js', 'Blazor', 'GSAP', 'Rive', 'Framer Motion', 'Three.js', 'Tailwind CSS', 'Figma'],
@@ -88,7 +96,7 @@ export const ROLES: Record<RoleId, Role> = {
     pitch:
       'I build web apps end to end: React on the front, C# or Node behind it, a real database underneath and a deploy that works. I have taken a half-finished product to MVP and fixed live sites that would not deploy.',
     pass: [
-      ['Building for the web', '3+ years'],
+      ['Building for the web', `${YEARS}+ years`],
       ['Main tools', 'React, ASP.NET Core, Supabase'],
     ],
     marquee: ['React', 'Next.js', 'TypeScript', 'C#', 'ASP.NET Core', 'Blazor', 'Node.js', 'Express', 'Supabase', 'SQL Server', 'Firebase', 'AWS Lightsail', 'Vercel'],
@@ -123,7 +131,7 @@ export const ROLES: Record<RoleId, Role> = {
     pitch:
       'I work on the parts users never see: APIs in ASP.NET Core and Node, data in SQL Server, Supabase and Firebase, and servers on AWS Lightsail. I have shipped an MVP with automated database cleanup and repaired broken API integrations on live client sites.',
     pass: [
-      ['Building for the web', '3+ years'],
+      ['Building for the web', `${YEARS}+ years`],
       ['Main tools', 'C#, ASP.NET Core, SQL'],
     ],
     marquee: ['C#', 'ASP.NET Core', 'Entity Framework Core', 'REST APIs', 'Node.js', 'Express', 'SQL Server', 'PostgreSQL', 'Supabase', 'Firebase', 'AWS Lightsail', 'PM2'],
@@ -433,19 +441,20 @@ export const TESTIMONIALS: { quote: string; name: string; role: string }[] = [
 
 export const ABOUT = {
   story: [
-    'I live in Ondo State, Nigeria, where I am finishing a B.Tech in Project Management Technology at the Federal University of Technology, Akure. My first web certificate was a design basics course in 2022, and I have been building things for the web ever since.',
+    'I live in Ondo State, Nigeria, where I am finishing a B.Tech in Project Management Technology at the Federal University of Technology, Akure. I have been building for the web since June 2022, when I started with a web design basics course.',
     'Since then I have built a quiz app for first and second year students at FUTA, frontends for a campus startup and an X3Lab team project, and fixes for live client sites. Motion is the part I enjoy most, so Rive, GSAP and Framer Motion end up in most of what I make.',
     '[TO FILL: one or two sentences in your own words about what the X3Lab PM internship taught you]',
   ],
   outside: '[TO FILL: what you do when you are not working]',
   stats: [
-    { n: 3, suffix: '+', label: 'years building for the web' },
+    { n: YEARS, suffix: '+', label: 'years building for the web' },
     { n: 15, suffix: '+', label: 'projects shipped' },
   ],
   facts: [
     ['Based in', 'Ondo State, Nigeria'],
     ['Studying', 'B.Tech Project Management Technology, FUTA (GPA 3.76/5)'],
     ['Languages', 'Yoruba, English'],
+    ['Certificates', 'Free Introduction to PMP (PMI), Jobberman Soft Skills Training, Foundational C# with Microsoft'],
     ['Community', 'Google Developer Group on Campus, SUI On Campus Student Club'],
   ] as [string, string][],
 };
